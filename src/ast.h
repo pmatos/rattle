@@ -41,8 +41,9 @@ typedef enum
   SCH_ID,
   SCH_LET,
   SCH_EXPR_SEQ,
-  SCH_PRIM_EVAL1,
-  SCH_PRIM_EVAL2
+  SCH_PRIM_CALL, // internal only
+  SCH_LABEL_CALL,// internal only
+  SCH_LABELS     // internal only
 } sch_type;
 
 struct schtype
@@ -52,27 +53,18 @@ struct schtype
 
 struct schprim
 {
-  sch_type type;         // Type (always SCH_PRIM)
+  sch_type type;         // Type (always SCH_PRIM_CALL)
   char *name;            // Primitive name
   unsigned int argcount; // Number of arguments for the primitive
   prim_emmiter emitter;  // Primitive function emmiter
 };
 
-struct schprim_eval
+// Primitive call - at the moment a primitive call
+// consists of 2 or 3 arguments
+struct schprim_call
 {
   sch_type type;
   const struct schprim *prim;
-};
-
-struct schprim_eval1
-{
-  struct schprim_eval;
-  schptr_t arg1;
-};
-
-struct schprim_eval2
-{
-  struct schprim_eval;
   schptr_t arg1;
   schptr_t arg2;
 };
@@ -89,6 +81,26 @@ struct schid
 {
   sch_type type;
   char *name;
+};
+
+struct schcode
+{
+  struct schexprseq *vars;
+  schptr_t *expr;
+};
+
+struct code_spec_list
+{
+  struct schid *label;
+  struct schcode *code;
+  struct code_spec_list *next;
+};
+
+struct schlabels
+{
+  sch_type type;
+  struct code_spec_list *bindings;
+  schptr_t body;
 };
 
 struct binding_spec_list
@@ -112,7 +124,7 @@ struct expression_list
   struct expression_list *next;
 };
 
-struct ast_schexprseq
+struct schexprseq
 {
   sch_type type;
   struct expression_list *seq;

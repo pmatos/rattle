@@ -29,9 +29,8 @@
 
 bool parse_program (const char **, schptr_t *);
 bool parse_identifier (const char **, schptr_t *);
-bool parse_prim (const char **, schptr_t *);
-bool parse_prim1 (const char **, schptr_t *);
-bool parse_prim2 (const char **, schptr_t *);
+bool parse_prim_call (const char **, schptr_t *);
+bool parse_label_call (const char **, schptr_t *);
 bool parse_expression (const char **, schptr_t *);
 bool parse_imm (const char **, schptr_t *);
 bool parse_imm_bool (const char **, schptr_t *);
@@ -40,6 +39,8 @@ bool parse_imm_fixnum (const char **, schptr_t *);
 bool parse_imm_char (const char **, schptr_t *);
 bool parse_if (const char **, schptr_t *);
 bool parse_procedure_call (const char **, schptr_t *);
+bool parse_code (const char **, schptr_t *);
+bool parse_labels (const char **, schptr_t *);
 
 // Helper parsing procedures
 
